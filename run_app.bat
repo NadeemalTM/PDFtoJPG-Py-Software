@@ -1,7 +1,9 @@
 @echo off
 echo ================================================
-echo PDF JPG Ntool - Quick Run Script
+echo PDF JPG Ntool v2.0 - Stable Edition
 echo ================================================
+echo.
+echo Note: Any Python library warnings can be ignored.
 echo.
 
 :: Check which Python command works
