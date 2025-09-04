@@ -55,21 +55,20 @@ class AnimatedButton(QPushButton):
     def __init__(self, text, color_scheme="blue", parent=None):
         super().__init__(text, parent)
         self.color_scheme = color_scheme
-        self.setup_animation()
+        self.is_animated = False
         self.setup_styling()
+        self.setup_shadow()
         
-    def setup_animation(self):
-        """Set up button animations."""
-        self.animation = QPropertyAnimation(self, b"geometry")
-        self.animation.setDuration(150)
-        self.animation.setEasingCurve(QEasingCurve.OutCubic)
-        
-        # Shadow effect
-        self.shadow = QGraphicsDropShadowEffect()
-        self.shadow.setBlurRadius(15)
-        self.shadow.setColor(QColor(0, 0, 0, 80))
-        self.shadow.setOffset(0, 3)
-        self.setGraphicsEffect(self.shadow)
+    def setup_shadow(self):
+        """Set up button shadow effect."""
+        try:
+            self.shadow = QGraphicsDropShadowEffect()
+            self.shadow.setBlurRadius(10)
+            self.shadow.setColor(QColor(0, 0, 0, 60))
+            self.shadow.setOffset(0, 2)
+            self.setGraphicsEffect(self.shadow)
+        except:
+            pass  # Skip shadow if it causes issues
         
     def setup_styling(self):
         """Set up modern button styling."""
@@ -77,38 +76,22 @@ class AnimatedButton(QPushButton):
             "blue": {
                 "bg": "#4A90E2",
                 "hover": "#357ABD",
-                "pressed": "#2E6DA4",
-                "shadow": "rgba(74, 144, 226, 0.3)"
+                "pressed": "#2E6DA4"
             },
             "green": {
                 "bg": "#5CB85C",
                 "hover": "#4CAE4C",
-                "pressed": "#449D44",
-                "shadow": "rgba(92, 184, 92, 0.3)"
+                "pressed": "#449D44"
             },
             "red": {
                 "bg": "#D9534F",
                 "hover": "#C9302C",
-                "pressed": "#AC2925",
-                "shadow": "rgba(217, 83, 79, 0.3)"
-            },
-            "purple": {
-                "bg": "#8E44AD",
-                "hover": "#7D3C98",
-                "pressed": "#6C3483",
-                "shadow": "rgba(142, 68, 173, 0.3)"
-            },
-            "orange": {
-                "bg": "#F39C12",
-                "hover": "#E67E22",
-                "pressed": "#D68910",
-                "shadow": "rgba(243, 156, 18, 0.3)"
+                "pressed": "#AC2925"
             },
             "dark": {
                 "bg": "#34495E",
                 "hover": "#2C3E50",
-                "pressed": "#1B2631",
-                "shadow": "rgba(52, 73, 94, 0.3)"
+                "pressed": "#1B2631"
             }
         }
         
@@ -116,46 +99,41 @@ class AnimatedButton(QPushButton):
         
         self.setStyleSheet(f"""
             QPushButton {{
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 {scheme['bg']}, stop:1 {scheme['hover']});
+                background-color: {scheme['bg']};
                 color: white;
                 border: none;
-                border-radius: 12px;
-                padding: 15px 25px;
-                font-size: 14px;
+                border-radius: 8px;
+                padding: 12px 20px;
+                font-size: 13px;
                 font-weight: bold;
                 font-family: 'Segoe UI', Arial, sans-serif;
-                min-height: 20px;
-                transition: all 0.3s ease;
+                min-height: 16px;
+                min-width: 120px;
             }}
             QPushButton:hover {{
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 {scheme['hover']}, stop:1 {scheme['pressed']});
-                transform: translateY(-2px);
-                box-shadow: 0 8px 25px {scheme['shadow']};
+                background-color: {scheme['hover']};
             }}
             QPushButton:pressed {{
-                background: {scheme['pressed']};
-                transform: translateY(0px);
-                box-shadow: 0 4px 15px {scheme['shadow']};
+                background-color: {scheme['pressed']};
             }}
             QPushButton:disabled {{
-                background: #BDC3C7;
+                background-color: #BDC3C7;
                 color: #7F8C8D;
-                box-shadow: none;
             }}
         """)
         
     def enterEvent(self, event):
-        """Animation when mouse enters button."""
-        self.shadow.setBlurRadius(20)
-        self.shadow.setOffset(0, 5)
+        """Enhanced hover effect."""
+        if hasattr(self, 'shadow') and self.shadow:
+            self.shadow.setBlurRadius(15)
+            self.shadow.setOffset(0, 4)
         super().enterEvent(event)
         
     def leaveEvent(self, event):
-        """Animation when mouse leaves button."""
-        self.shadow.setBlurRadius(15)
-        self.shadow.setOffset(0, 3)
+        """Reset hover effect."""
+        if hasattr(self, 'shadow') and self.shadow:
+            self.shadow.setBlurRadius(10)
+            self.shadow.setOffset(0, 2)
         super().leaveEvent(event)
 
 
@@ -170,19 +148,19 @@ class ModernProgressBar(QProgressBar):
         """Set up modern progress bar styling."""
         self.setStyleSheet("""
             QProgressBar {
-                border: 2px solid #E1E8ED;
-                border-radius: 8px;
+                border: 1px solid #DDD;
+                border-radius: 6px;
                 text-align: center;
                 font-weight: bold;
-                font-size: 12px;
-                color: #2C3E50;
-                background-color: #F8F9FA;
-                min-height: 25px;
+                font-size: 11px;
+                color: #333;
+                background-color: #F5F5F5;
+                min-height: 20px;
+                max-height: 20px;
             }
             QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #4A90E2, stop:0.5 #5DADE2, stop:1 #85C1E9);
-                border-radius: 6px;
+                background-color: #4A90E2;
+                border-radius: 5px;
                 margin: 1px;
             }
         """)
@@ -368,31 +346,28 @@ class PDFJPGConverter(QMainWindow):
         self.setup_animations()
         
     def setup_animations(self):
-        """Set up window animations."""
-        # Fade-in animation for the window
-        self.setWindowOpacity(0.0)
-        self.fade_in = QPropertyAnimation(self, b"windowOpacity")
-        self.fade_in.setDuration(800)
-        self.fade_in.setStartValue(0.0)
-        self.fade_in.setEndValue(1.0)
-        self.fade_in.setEasingCurve(QEasingCurve.OutCubic)
+        """Set up window animations safely."""
+        try:
+            # Simplified fade-in animation
+            self.setWindowOpacity(0.8)
+            QTimer.singleShot(100, lambda: self.setWindowOpacity(1.0))
+        except:
+            pass  # Skip animations if they cause issues
         
     def showEvent(self, event):
-        """Override show event to add fade-in animation."""
+        """Override show event safely."""
         super().showEvent(event)
-        self.fade_in.start()
         
     def init_ui(self):
         """Initialize the modern user interface."""
         self.setWindowTitle("PDF JPG Ntool v2.0 - Modern Edition")
-        self.setGeometry(300, 300, 800, 700)
-        self.setMinimumSize(700, 600)
+        self.setGeometry(300, 300, 750, 650)
+        self.setMinimumSize(650, 550)
         
-        # Set modern window style
+        # Simplified window styling
         self.setStyleSheet("""
             QMainWindow {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #F8F9FA, stop:1 #E9ECEF);
+                background-color: #F8F9FA;
             }
         """)
         
@@ -400,169 +375,102 @@ class PDFJPGConverter(QMainWindow):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
         
-        # Main layout
+        # Main layout with proper spacing
         main_layout = QVBoxLayout(central_widget)
-        main_layout.setSpacing(25)
-        main_layout.setContentsMargins(40, 40, 40, 40)
+        main_layout.setSpacing(20)
+        main_layout.setContentsMargins(30, 30, 30, 30)
         
-        # Header section
+        # Simplified header
         header_frame = QFrame()
         header_frame.setStyleSheet("""
             QFrame {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 #667eea, stop:1 #764ba2);
-                border-radius: 15px;
-                padding: 20px;
+                background-color: #4A90E2;
+                border-radius: 10px;
+                padding: 15px;
             }
         """)
+        header_frame.setFixedHeight(120)
         header_layout = QVBoxLayout(header_frame)
         
-        # Title with modern font and shadow
+        # Title
         title_label = QLabel("PDF JPG Ntool")
-        title_font = QFont("Segoe UI Light", 28, QFont.Bold)
+        title_font = QFont("Segoe UI", 24, QFont.Bold)
         title_label.setFont(title_font)
         title_label.setAlignment(Qt.AlignCenter)
-        title_label.setStyleSheet("""
-            QLabel {
-                color: white;
-                background: transparent;
-                padding: 10px;
-                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            }
-        """)
-        
-        # Add shadow effect to title
-        title_shadow = QGraphicsDropShadowEffect()
-        title_shadow.setBlurRadius(10)
-        title_shadow.setColor(QColor(0, 0, 0, 60))
-        title_shadow.setOffset(2, 2)
-        title_label.setGraphicsEffect(title_shadow)
+        title_label.setStyleSheet("color: white; background: transparent;")
         header_layout.addWidget(title_label)
         
         # Subtitle
         subtitle_label = QLabel("Professional PDF ↔ JPG Conversion Tool")
-        subtitle_font = QFont("Segoe UI", 12)
+        subtitle_font = QFont("Segoe UI", 11)
         subtitle_label.setFont(subtitle_font)
         subtitle_label.setAlignment(Qt.AlignCenter)
-        subtitle_label.setStyleSheet("""
-            QLabel {
-                color: rgba(255, 255, 255, 0.9);
-                background: transparent;
-                padding: 5px;
-            }
-        """)
+        subtitle_label.setStyleSheet("color: rgba(255, 255, 255, 0.9); background: transparent;")
         header_layout.addWidget(subtitle_label)
         
         main_layout.addWidget(header_frame)
         
-        # Feature highlights
-        features_frame = QFrame()
-        features_frame.setStyleSheet("""
-            QFrame {
-                background: rgba(255, 255, 255, 0.9);
-                border-radius: 10px;
-                border: 1px solid rgba(0, 0, 0, 0.1);
-            }
-        """)
-        features_layout = QHBoxLayout(features_frame)
-        features_layout.setSpacing(20)
+        # Button section
+        button_frame = QFrame()
+        button_frame.setStyleSheet("QFrame { background: transparent; }")
+        button_layout = QHBoxLayout(button_frame)
+        button_layout.setSpacing(20)
         
-        features = [
-            "🚀 High Quality Conversion",
-            "⚡ Batch Processing",
-            "🎯 Easy to Use",
-            "💎 Professional Results"
-        ]
+        # PDF to JPG button
+        self.pdf_btn = AnimatedButton("PDF → JPG", "green")
+        self.pdf_btn.clicked.connect(self.pdf_to_jpg_conversion)
+        button_layout.addWidget(self.pdf_btn)
         
-        for feature in features:
-            feature_label = QLabel(feature)
-            feature_label.setFont(QFont("Segoe UI", 10))
-            feature_label.setAlignment(Qt.AlignCenter)
-            feature_label.setStyleSheet("""
-                QLabel {
-                    padding: 10px;
-                    color: #2C3E50;
-                    background: transparent;
-                }
-            """)
-            features_layout.addWidget(feature_label)
-            
-        main_layout.addWidget(features_frame)
+        # JPG to PDF button  
+        self.jpg_btn = AnimatedButton("JPG → PDF", "blue")
+        self.jpg_btn.clicked.connect(self.jpg_to_pdf_conversion)
+        button_layout.addWidget(self.jpg_btn)
         
-        # Button section with modern cards
-        button_section = QFrame()
-        button_section.setStyleSheet("""
-            QFrame {
-                background: transparent;
-            }
-        """)
-        button_layout = QHBoxLayout(button_section)
-        button_layout.setSpacing(30)
-        
-        # PDF to JPG card
-        pdf_card = self.create_conversion_card(
-            "PDF → JPG",
-            "Convert PDF files to\nhigh-quality JPG images",
-            "📄➡️🖼️",
-            "green",
-            self.pdf_to_jpg_conversion
-        )
-        button_layout.addWidget(pdf_card)
-        
-        # JPG to PDF card
-        jpg_card = self.create_conversion_card(
-            "JPG → PDF",
-            "Combine multiple images\ninto a single PDF file",
-            "🖼️➡️📄",
-            "blue",
-            self.jpg_to_pdf_conversion
-        )
-        button_layout.addWidget(jpg_card)
-        
-        main_layout.addWidget(button_section)
+        main_layout.addWidget(button_frame)
         
         # Progress section
-        progress_group = QGroupBox("Conversion Progress")
-        progress_group.setFont(QFont("Segoe UI", 11, QFont.Bold))
+        progress_group = QGroupBox("Progress")
+        progress_group.setFont(QFont("Segoe UI", 10, QFont.Bold))
         progress_group.setStyleSheet("""
             QGroupBox {
                 font-weight: bold;
-                border: 2px solid #E1E8ED;
-                border-radius: 10px;
-                margin-top: 10px;
-                padding-top: 10px;
-                background: rgba(255, 255, 255, 0.8);
+                border: 1px solid #DDD;
+                border-radius: 8px;
+                margin-top: 8px;
+                padding-top: 8px;
+                background-color: white;
             }
             QGroupBox::title {
                 subcontrol-origin: margin;
-                left: 15px;
-                padding: 0 10px 0 10px;
-                color: #2C3E50;
+                left: 10px;
+                padding: 0 8px 0 8px;
+                color: #333;
             }
         """)
         progress_layout = QVBoxLayout(progress_group)
-        progress_layout.setSpacing(15)
+        progress_layout.setSpacing(10)
         
-        # Modern progress bar
+        # Progress bar
         self.progress_bar = ModernProgressBar()
         progress_layout.addWidget(self.progress_bar)
         
-        # Status label with modern styling
+        # Status label
         self.status_label = QLabel("Ready to convert files")
-        self.status_label.setFont(QFont("Segoe UI", 11))
+        self.status_label.setFont(QFont("Segoe UI", 10))
         self.status_label.setAlignment(Qt.AlignCenter)
         self.status_label.setStyleSheet("""
             QLabel {
-                color: #2C3E50;
-                background: transparent;
+                color: #333;
+                background-color: #F8F9FA;
                 padding: 8px;
-                border-radius: 5px;
+                border-radius: 4px;
+                border: 1px solid #E1E1E1;
             }
         """)
         progress_layout.addWidget(self.status_label)
         
-        # Cancel button with modern styling
-        self.cancel_btn = AnimatedButton("Cancel Operation", "red")
+        # Cancel button
+        self.cancel_btn = AnimatedButton("Cancel", "red")
         self.cancel_btn.setEnabled(False)
         self.cancel_btn.clicked.connect(self.cancel_operation)
         progress_layout.addWidget(self.cancel_btn)
@@ -571,459 +479,223 @@ class PDFJPGConverter(QMainWindow):
         
         # Log section
         log_group = QGroupBox("Activity Log")
-        log_group.setFont(QFont("Segoe UI", 11, QFont.Bold))
+        log_group.setFont(QFont("Segoe UI", 10, QFont.Bold))
         log_group.setStyleSheet("""
             QGroupBox {
                 font-weight: bold;
-                border: 2px solid #E1E8ED;
-                border-radius: 10px;
-                margin-top: 10px;
-                padding-top: 10px;
-                background: rgba(255, 255, 255, 0.8);
+                border: 1px solid #DDD;
+                border-radius: 8px;
+                margin-top: 8px;
+                padding-top: 8px;
+                background-color: white;
             }
             QGroupBox::title {
                 subcontrol-origin: margin;
-                left: 15px;
-                padding: 0 10px 0 10px;
-                color: #2C3E50;
+                left: 10px;
+                padding: 0 8px 0 8px;
+                color: #333;
             }
         """)
         log_layout = QVBoxLayout(log_group)
         
-        # Modern log text area
+        # Log text area
         self.log_text = QTextEdit()
-        self.log_text.setMinimumHeight(150)
+        self.log_text.setMinimumHeight(120)
+        self.log_text.setMaximumHeight(150)
         self.log_text.setFont(QFont("Consolas", 9))
         self.log_text.setReadOnly(True)
         self.log_text.setStyleSheet("""
             QTextEdit {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #FAFBFC, stop:1 #F8F9FA);
-                border: 1px solid #E1E8ED;
-                border-radius: 8px;
-                padding: 12px;
-                color: #2C3E50;
-                selection-background-color: #4A90E2;
+                background-color: #FAFAFA;
+                border: 1px solid #DDD;
+                border-radius: 6px;
+                padding: 8px;
+                color: #333;
             }
         """)
         log_layout.addWidget(self.log_text)
         
         main_layout.addWidget(log_group)
         
-        # Footer with exit button
-        footer_layout = QHBoxLayout()
-        footer_layout.addStretch()
-        
+        # Exit button
         exit_btn = AnimatedButton("Exit Application", "dark")
         exit_btn.clicked.connect(self.close)
-        footer_layout.addWidget(exit_btn)
-        footer_layout.addStretch()
+        main_layout.addWidget(exit_btn)
         
-        main_layout.addLayout(footer_layout)
-        
-        # Initialize log with welcome message
+        # Initialize log
         self.log_message("🚀 PDF JPG Ntool v2.0 - Modern Edition started")
-        self.log_message("✨ Enhanced with beautiful animations and modern UI")
-        self.log_message("📖 Ready to convert your files with style!")
+        self.log_message("📖 Ready to convert your files!")
         
     def create_conversion_card(self, title, description, icon, color, callback):
-        """Create a modern conversion card."""
-        card = QFrame()
-        card.setStyleSheet("""
-            QFrame {
-                background: rgba(255, 255, 255, 0.95);
-                border-radius: 15px;
-                border: 1px solid rgba(0, 0, 0, 0.1);
-            }
-            QFrame:hover {
-                background: rgba(255, 255, 255, 1.0);
-                border: 1px solid rgba(74, 144, 226, 0.3);
-            }
-        """)
-        
-        # Add shadow effect
-        card_shadow = QGraphicsDropShadowEffect()
-        card_shadow.setBlurRadius(20)
-        card_shadow.setColor(QColor(0, 0, 0, 30))
-        card_shadow.setOffset(0, 5)
-        card.setGraphicsEffect(card_shadow)
-        
-        card_layout = QVBoxLayout(card)
-        card_layout.setSpacing(15)
-        card_layout.setContentsMargins(25, 25, 25, 25)
-        
-        # Icon
-        icon_label = QLabel(icon)
-        icon_label.setFont(QFont("Segoe UI Emoji", 32))
-        icon_label.setAlignment(Qt.AlignCenter)
-        icon_label.setStyleSheet("background: transparent;")
-        card_layout.addWidget(icon_label)
-        
-        # Title
-        title_label = QLabel(title)
-        title_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
-        title_label.setAlignment(Qt.AlignCenter)
-        title_label.setStyleSheet("""
-            QLabel {
-                color: #2C3E50;
-                background: transparent;
-                padding: 5px;
-            }
-        """)
-        card_layout.addWidget(title_label)
-        
-        # Description
-        desc_label = QLabel(description)
-        desc_label.setFont(QFont("Segoe UI", 10))
-        desc_label.setAlignment(Qt.AlignCenter)
-        desc_label.setWordWrap(True)
-        desc_label.setStyleSheet("""
-            QLabel {
-                color: #7F8C8D;
-                background: transparent;
-                padding: 5px;
-                line-height: 1.4;
-            }
-        """)
-        card_layout.addWidget(desc_label)
-        
-        # Action button
-        action_btn = AnimatedButton(f"Start {title}", color)
-        action_btn.clicked.connect(callback)
-        card_layout.addWidget(action_btn)
-        
-        return card
+        """Simplified conversion card creation."""
+        # This method is no longer used in the simplified UI
+        pass
         
     def update_progress(self, value):
-        """Update the progress bar with smooth animation."""
-        # Animate progress bar changes
-        self.progress_animation = QPropertyAnimation(self.progress_bar, b"value")
-        self.progress_animation.setDuration(300)
-        self.progress_animation.setStartValue(self.progress_bar.value())
-        self.progress_animation.setEndValue(value)
-        self.progress_animation.setEasingCurve(QEasingCurve.OutCubic)
-        self.progress_animation.start()
-        
-        # Change progress bar color based on completion
-        if value >= 100:
-            self.progress_bar.setStyleSheet("""
-                QProgressBar {
-                    border: 2px solid #27AE60;
-                    border-radius: 8px;
-                    text-align: center;
-                    font-weight: bold;
-                    font-size: 12px;
-                    color: #2C3E50;
-                    background-color: #F8F9FA;
-                    min-height: 25px;
-                }
-                QProgressBar::chunk {
-                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                        stop:0 #27AE60, stop:0.5 #2ECC71, stop:1 #58D68D);
-                    border-radius: 6px;
-                    margin: 1px;
-                }
-            """)
-        elif value >= 75:
-            self.progress_bar.setStyleSheet("""
-                QProgressBar {
-                    border: 2px solid #F39C12;
-                    border-radius: 8px;
-                    text-align: center;
-                    font-weight: bold;
-                    font-size: 12px;
-                    color: #2C3E50;
-                    background-color: #F8F9FA;
-                    min-height: 25px;
-                }
-                QProgressBar::chunk {
-                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                        stop:0 #F39C12, stop:0.5 #F4D03F, stop:1 #F7DC6F);
-                    border-radius: 6px;
-                    margin: 1px;
-                }
-            """)
-        else:
-            # Default blue theme
-            self.progress_bar.setStyleSheet("""
-                QProgressBar {
-                    border: 2px solid #E1E8ED;
-                    border-radius: 8px;
-                    text-align: center;
-                    font-weight: bold;
-                    font-size: 12px;
-                    color: #2C3E50;
-                    background-color: #F8F9FA;
-                    min-height: 25px;
-                }
-                QProgressBar::chunk {
-                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                        stop:0 #4A90E2, stop:0.5 #5DADE2, stop:1 #85C1E9);
-                    border-radius: 6px;
-                    margin: 1px;
-                }
-            """)
+        """Update the progress bar smoothly."""
+        try:
+            self.progress_bar.setValue(value)
+            
+            # Simple color change based on progress
+            if value >= 100:
+                self.progress_bar.setStyleSheet("""
+                    QProgressBar {
+                        border: 1px solid #27AE60;
+                        border-radius: 6px;
+                        text-align: center;
+                        font-weight: bold;
+                        font-size: 11px;
+                        color: #333;
+                        background-color: #F5F5F5;
+                        min-height: 20px;
+                        max-height: 20px;
+                    }
+                    QProgressBar::chunk {
+                        background-color: #27AE60;
+                        border-radius: 5px;
+                        margin: 1px;
+                    }
+                """)
+            else:
+                self.progress_bar.setStyleSheet("""
+                    QProgressBar {
+                        border: 1px solid #DDD;
+                        border-radius: 6px;
+                        text-align: center;
+                        font-weight: bold;
+                        font-size: 11px;
+                        color: #333;
+                        background-color: #F5F5F5;
+                        min-height: 20px;
+                        max-height: 20px;
+                    }
+                    QProgressBar::chunk {
+                        background-color: #4A90E2;
+                        border-radius: 5px;
+                        margin: 1px;
+                    }
+                """)
+        except:
+            pass  # Ignore progress update errors
             
     def log_message(self, message):
-        """Add a message to the log area with timestamp and styling."""
-        from datetime import datetime
-        timestamp = datetime.now().strftime("%H:%M:%S")
-        
-        # Color coding for different message types
-        if "🚀" in message or "✨" in message:
-            color = "#4A90E2"  # Blue for startup
-        elif "✅" in message:
-            color = "#27AE60"  # Green for success
-        elif "❌" in message:
-            color = "#E74C3C"  # Red for errors
-        elif "⚠️" in message:
-            color = "#F39C12"  # Orange for warnings
-        elif "📁" in message or "📄" in message or "🖼️" in message:
-            color = "#8E44AD"  # Purple for file operations
-        else:
-            color = "#2C3E50"  # Default dark gray
+        """Add a message to the log area with simple formatting."""
+        try:
+            from datetime import datetime
+            timestamp = datetime.now().strftime("%H:%M:%S")
+            formatted_message = f"[{timestamp}] {message}"
+            self.log_text.append(formatted_message)
             
-        formatted_message = f'<span style="color: #7F8C8D;">[{timestamp}]</span> <span style="color: {color};">{message}</span>'
-        
-        self.log_text.append(formatted_message)
-        
-        # Auto-scroll to bottom with smooth animation
-        scrollbar = self.log_text.verticalScrollBar()
-        scrollbar.setValue(scrollbar.maximum())
-        
-        # Add a subtle highlight effect for new messages
-        self.highlight_new_message()
-        
-    def highlight_new_message(self):
-        """Add a subtle highlight effect for new log messages."""
-        original_style = self.log_text.styleSheet()
-        
-        highlight_style = """
-            QTextEdit {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #EBF3FD, stop:1 #F8F9FA);
-                border: 1px solid #4A90E2;
-                border-radius: 8px;
-                padding: 12px;
-                color: #2C3E50;
-                selection-background-color: #4A90E2;
-            }
-        """
-        
-        def reset_style():
-            self.log_text.setStyleSheet(original_style)
-            
-        self.log_text.setStyleSheet(highlight_style)
-        QTimer.singleShot(200, reset_style)
+            # Auto-scroll to bottom
+            scrollbar = self.log_text.verticalScrollBar()
+            scrollbar.setValue(scrollbar.maximum())
+        except:
+            pass  # Ignore log errors
         
     def update_status(self, status):
-        """Update the status label with animations."""
-        self.status_label.setText(status)
-        
-        # Add status-specific styling
-        if "converting" in status.lower() or "processing" in status.lower():
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #4A90E2;
-                    background: rgba(74, 144, 226, 0.1);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(74, 144, 226, 0.3);
-                }
-            """)
-        elif "completed" in status.lower() or "success" in status.lower():
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #27AE60;
-                    background: rgba(39, 174, 96, 0.1);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(39, 174, 96, 0.3);
-                }
-            """)
-        elif "error" in status.lower() or "failed" in status.lower():
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #E74C3C;
-                    background: rgba(231, 76, 60, 0.1);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(231, 76, 60, 0.3);
-                }
-            """)
-        elif "cancel" in status.lower():
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #F39C12;
-                    background: rgba(243, 156, 18, 0.1);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(243, 156, 18, 0.3);
-                }
-            """)
-        else:
-            # Default ready state
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #2C3E50;
-                    background: rgba(44, 62, 80, 0.05);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(44, 62, 80, 0.1);
-                }
-            """)
+        """Update the status label simply."""
+        try:
+            self.status_label.setText(status)
+            
+            # Simple color coding
+            if "convert" in status.lower() or "process" in status.lower():
+                self.status_label.setStyleSheet("""
+                    QLabel {
+                        color: #4A90E2;
+                        background-color: #EBF3FD;
+                        padding: 8px;
+                        border-radius: 4px;
+                        border: 1px solid #4A90E2;
+                    }
+                """)
+            elif "completed" in status.lower() or "success" in status.lower():
+                self.status_label.setStyleSheet("""
+                    QLabel {
+                        color: #27AE60;
+                        background-color: #E8F5E8;
+                        padding: 8px;
+                        border-radius: 4px;
+                        border: 1px solid #27AE60;
+                    }
+                """)
+            elif "error" in status.lower() or "failed" in status.lower():
+                self.status_label.setStyleSheet("""
+                    QLabel {
+                        color: #E74C3C;
+                        background-color: #FDEAEA;
+                        padding: 8px;
+                        border-radius: 4px;
+                        border: 1px solid #E74C3C;
+                    }
+                """)
+            else:
+                self.status_label.setStyleSheet("""
+                    QLabel {
+                        color: #333;
+                        background-color: #F8F9FA;
+                        padding: 8px;
+                        border-radius: 4px;
+                        border: 1px solid #E1E1E1;
+                    }
+                """)
+        except:
+            pass  # Ignore status update errors
             
     def conversion_finished(self, success, message):
-        """Handle conversion completion with celebration effects."""
-        self.set_buttons_enabled(True)
-        
-        if success:
-            self.update_status("Conversion completed successfully!")
-            self.update_progress(100)
+        """Handle conversion completion simply."""
+        try:
+            self.set_buttons_enabled(True)
             
-            # Add celebration effect
-            self.celebrate_success()
+            if success:
+                self.update_status("Conversion completed successfully!")
+                self.update_progress(100)
+                QMessageBox.information(self, "Success", message)
+            else:
+                self.update_status("Conversion failed")
+                self.update_progress(0)
+                if "cancelled" not in message.lower():
+                    QMessageBox.critical(self, "Error", message)
+                    
+            # Reset progress bar after 3 seconds
+            QTimer.singleShot(3000, self.reset_progress_bar)
+            self.worker = None
+        except:
+            pass  # Ignore completion errors
             
-            # Show success message with custom styling
-            msg_box = QMessageBox(self)
-            msg_box.setWindowTitle("🎉 Success!")
-            msg_box.setText(message)
-            msg_box.setIcon(QMessageBox.Information)
-            msg_box.setStyleSheet("""
-                QMessageBox {
-                    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                        stop:0 #F8F9FA, stop:1 #E9ECEF);
-                }
-                QMessageBox QPushButton {
-                    background: #27AE60;
-                    color: white;
-                    border: none;
-                    border-radius: 5px;
-                    padding: 8px 15px;
-                    font-weight: bold;
-                    min-width: 80px;
-                }
-                QMessageBox QPushButton:hover {
-                    background: #229954;
-                }
-            """)
-            msg_box.exec_()
-        else:
-            self.update_status("Conversion failed")
-            self.update_progress(0)
-            if "cancelled" not in message.lower():
-                QMessageBox.critical(self, "❌ Error", message)
-                
-        # Reset progress bar color
-        QTimer.singleShot(3000, self.reset_progress_bar)
-        self.worker = None
-        
-    def celebrate_success(self):
-        """Add a celebration animation when conversion is successful."""
-        # Create a temporary celebration overlay
-        celebration_label = QLabel("🎉 SUCCESS! 🎉", self)
-        celebration_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
-        celebration_label.setAlignment(Qt.AlignCenter)
-        celebration_label.setStyleSheet("""
-            QLabel {
-                background: rgba(39, 174, 96, 0.9);
-                color: white;
-                border-radius: 10px;
-                padding: 20px;
-                border: 3px solid #27AE60;
-            }
-        """)
-        
-        # Position in center of window
-        celebration_label.resize(200, 80)
-        celebration_label.move(
-            self.width() // 2 - 100,
-            self.height() // 2 - 40
-        )
-        celebration_label.show()
-        
-        # Fade out after 2 seconds
-        fade_out = QPropertyAnimation(celebration_label, b"windowOpacity")
-        fade_out.setDuration(2000)
-        fade_out.setStartValue(1.0)
-        fade_out.setEndValue(0.0)
-        fade_out.setEasingCurve(QEasingCurve.OutCubic)
-        fade_out.finished.connect(celebration_label.deleteLater)
-        fade_out.start()
-        
     def reset_progress_bar(self):
         """Reset progress bar to default state."""
-        self.progress_bar.setValue(0)
-        self.progress_bar.setStyleSheet("""
-            QProgressBar {
-                border: 2px solid #E1E8ED;
-                border-radius: 8px;
-                text-align: center;
-                font-weight: bold;
-                font-size: 12px;
-                color: #2C3E50;
-                background-color: #F8F9FA;
-                min-height: 25px;
-            }
-            QProgressBar::chunk {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #4A90E2, stop:0.5 #5DADE2, stop:1 #85C1E9);
-                border-radius: 6px;
-                margin: 1px;
-            }
-        """)
+        try:
+            self.progress_bar.setValue(0)
+            self.progress_bar.setStyleSheet("""
+                QProgressBar {
+                    border: 1px solid #DDD;
+                    border-radius: 6px;
+                    text-align: center;
+                    font-weight: bold;
+                    font-size: 11px;
+                    color: #333;
+                    background-color: #F5F5F5;
+                    min-height: 20px;
+                    max-height: 20px;
+                }
+                QProgressBar::chunk {
+                    background-color: #4A90E2;
+                    border-radius: 5px;
+                    margin: 1px;
+                }
+            """)
+            self.update_status("Ready to convert files")
+        except:
+            pass
         
     def set_buttons_enabled(self, enabled):
-        """Enable or disable main buttons with animation."""
-        # Find all conversion buttons
-        for widget in self.findChildren(AnimatedButton):
-            if "Start" in widget.text():
-                widget.setEnabled(enabled)
-                if enabled:
-                    # Add a subtle pulse animation when re-enabled
-                    self.pulse_button(widget)
-        
-        self.cancel_btn.setEnabled(not enabled)
-        
-        # Update status with color coding
-        if not enabled:
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #E74C3C;
-                    background: rgba(231, 76, 60, 0.1);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(231, 76, 60, 0.3);
-                }
-            """)
-        else:
-            self.status_label.setStyleSheet("""
-                QLabel {
-                    color: #27AE60;
-                    background: rgba(39, 174, 96, 0.1);
-                    padding: 8px;
-                    border-radius: 5px;
-                    border: 1px solid rgba(39, 174, 96, 0.3);
-                }
-            """)
-            
-    def pulse_button(self, button):
-        """Add a pulse animation to a button."""
-        original_style = button.styleSheet()
-        
-        def reset_style():
-            button.setStyleSheet(original_style)
-            
-        # Create a temporary glow effect
-        pulse_style = original_style + """
-            QPushButton {
-                box-shadow: 0 0 20px rgba(74, 144, 226, 0.6);
-            }
-        """
-        button.setStyleSheet(pulse_style)
-        
-        # Reset after 500ms
-        QTimer.singleShot(500, reset_style)
+        """Enable or disable main buttons safely."""
+        try:
+            self.pdf_btn.setEnabled(enabled)
+            self.jpg_btn.setEnabled(enabled)
+            self.cancel_btn.setEnabled(not enabled)
+        except:
+            pass  # Ignore errors if buttons don't exist yet
         
     def pdf_to_jpg_conversion(self):
         """Handle PDF to JPG conversion."""
