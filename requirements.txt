@@ -1,4 +1,4 @@
-# Requirements for PDF ↔ JPG Converter
+# Requirements for PDF JPG Ntool
 # Install all packages with: py -m pip install -r requirements.txt
 
 # Core libraries

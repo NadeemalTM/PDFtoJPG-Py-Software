@@ -1,6 +1,6 @@
 """
-PDF <-> JPG Converter Desktop Application (PyQt5 Version)
-=========================================================
+PDF JPG Ntool - Desktop Application (PyQt5 Version)
+==================================================
 
 A professional Windows desktop application for converting between PDF and JPG formats.
 This version uses PyQt5 instead of Tkinter for better Windows compatibility.
@@ -220,7 +220,7 @@ class PDFJPGConverter(QMainWindow):
         
     def init_ui(self):
         """Initialize the user interface."""
-        self.setWindowTitle("PDF ↔ JPG Converter v2.0")
+        self.setWindowTitle("PDF JPG Ntool v2.0")
         self.setGeometry(300, 300, 700, 600)
         self.setMinimumSize(600, 500)
         
@@ -234,7 +234,7 @@ class PDFJPGConverter(QMainWindow):
         main_layout.setContentsMargins(30, 30, 30, 30)
         
         # Title
-        title_label = QLabel("PDF ↔ JPG Converter")
+        title_label = QLabel("PDF JPG Ntool")
         title_font = QFont("Arial", 18, QFont.Bold)
         title_label.setFont(title_font)
         title_label.setAlignment(Qt.AlignCenter)
@@ -402,7 +402,7 @@ class PDFJPGConverter(QMainWindow):
         main_layout.addWidget(exit_btn)
         
         # Initialize log
-        self.log_message("🚀 PDF ↔ JPG Converter started")
+        self.log_message("🚀 PDF JPG Ntool started")
         self.log_message("📖 Ready to convert files...")
         
     def log_message(self, message):
@@ -557,7 +557,7 @@ def main():
     """Main entry point for the application."""
     try:
         app = QApplication(sys.argv)
-        app.setApplicationName("PDF JPG Converter")
+        app.setApplicationName("PDF JPG Ntool")
         app.setApplicationVersion("2.0")
         
         # Set application style

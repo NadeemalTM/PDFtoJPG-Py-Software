@@ -1,4 +1,4 @@
-# PDF ↔ JPG Converter - Professional Windows Application
+# PDF JPG Ntool - Professional Windows Application
 
 ## 🎯 **QUICK START** (Choose Your Path)
 
@@ -159,3 +159,5 @@ Your professional PDF/JPG converter is ready! The PyQt5 version provides the bes
 2. Test with `.\run_app.bat`
 3. Build your .exe with `.\build_pyqt5.bat`
 4. Distribute the standalone .exe file to any Windows computer!
+
+**Your PDF JPG Ntool is ready for professional use! 🚀**

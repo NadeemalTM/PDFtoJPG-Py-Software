@@ -1,6 +1,6 @@
 @echo off
 echo ================================================
-echo PDF JPG Converter - Quick Run Script
+echo PDF JPG Ntool - Quick Run Script
 echo ================================================
 echo.
 
@@ -30,7 +30,7 @@ if errorlevel 1 goto :run_pyqt5
 
 :run_pyqt5
 echo.
-echo Starting PDF JPG Converter (PyQt5 version)...
+echo Starting PDF JPG Ntool (PyQt5 version)...
 echo Using Python command: %PYTHON_CMD%
 echo.
 
@@ -54,7 +54,7 @@ goto :end
 
 :run_tkinter
 echo.
-echo Starting PDF JPG Converter (Tkinter version)...
+echo Starting PDF JPG Ntool (Tkinter version)...
 echo Using Python command: %PYTHON_CMD%
 echo.
 echo WARNING: Tkinter may have compatibility issues on your system.

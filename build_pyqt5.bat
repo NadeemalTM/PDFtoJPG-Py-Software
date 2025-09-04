@@ -1,6 +1,6 @@
 @echo off
 echo ================================================
-echo PDF JPG Converter - PyQt5 Build Script
+echo PDF JPG Ntool - PyQt5 Build Script
 echo ================================================
 echo.
 
@@ -41,17 +41,17 @@ echo.
 echo Building PyQt5 version executable...
 echo.
 
-%PYTHON_CMD% -m PyInstaller --onefile --windowed --name="PDF-JPG-Converter-PyQt5" pdf_jpg_converter_pyqt5.py
+%PYTHON_CMD% -m PyInstaller --onefile --windowed --name="PDF-JPG-Ntool" pdf_jpg_converter_pyqt5.py
 
-if exist "dist\PDF-JPG-Converter-PyQt5.exe" (
+if exist "dist\PDF-JPG-Ntool.exe" (
     echo.
     echo ================================================
     echo BUILD SUCCESSFUL!
     echo ================================================
     echo.
-    echo Executable created: dist\PDF-JPG-Converter-PyQt5.exe
+    echo Executable created: dist\PDF-JPG-Ntool.exe
     echo.
-    for %%A in ("dist\PDF-JPG-Converter-PyQt5.exe") do (
+    for %%A in ("dist\PDF-JPG-Ntool.exe") do (
         set /a "size=%%~zA/1024/1024"
         echo File size: %%~zA bytes (approximately !size! MB)
     )
@@ -80,6 +80,6 @@ if exist "dist\PDF-JPG-Converter-PyQt5.exe" (
 echo.
 echo Cleaning up build files...
 if exist "build" rmdir /s /q build
-if exist "PDF-JPG-Converter-PyQt5.spec" del "PDF-JPG-Converter-PyQt5.spec"
+if exist "PDF-JPG-Ntool.spec" del "PDF-JPG-Ntool.spec"
 
 echo Done!

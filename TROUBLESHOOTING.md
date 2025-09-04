@@ -1,5 +1,5 @@
 # Windows Troubleshooting Guide
-# PDF ↔ JPG Converter
+# PDF JPG Ntool
 
 ## Problem Resolution Steps
 
@@ -140,10 +140,10 @@ py pdf_jpg_converter_pyqt5.py
 **Application started successfully when you see:**
 - ✅ PyQt5 window opens (modern GUI)
 - ✅ No console error messages
-- ✅ "PDF ↔ JPG Converter" title visible
+- ✅ "PDF JPG Ntool" title visible
 - ✅ Buttons are clickable
 
 **Build successful when you see:**
-- ✅ `dist\PDF-JPG-Converter-PyQt5.exe` file created
+- ✅ `dist\PDF-JPG-Ntool.exe` file created
 - ✅ File size 30-50MB (normal)
 - ✅ No error messages in build log

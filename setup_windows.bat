@@ -1,6 +1,6 @@
 @echo off
 echo ================================================
-echo PDF JPG Converter - Windows Setup Script
+echo PDF JPG Ntool - Windows Setup Script
 echo ================================================
 echo.
 

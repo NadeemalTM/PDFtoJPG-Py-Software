@@ -1,6 +1,6 @@
 """
-PDF <-> JPG Converter Desktop Application
-=========================================
+PDF JPG Ntool - Desktop Application
+===================================
 
 A professional Windows desktop application for converting between PDF and JPG formats.
 
@@ -42,7 +42,7 @@ class PDFJPGConverter:
     def __init__(self):
         """Initialize the application."""
         self.root = tk.Tk()
-        self.root.title("PDF ↔ JPG Converter v1.0")
+        self.root.title("PDF JPG Ntool v1.0")
         self.root.geometry("600x500")
         self.root.resizable(True, True)
         
@@ -79,7 +79,7 @@ class PDFJPGConverter:
         # Title
         title_label = ttk.Label(
             main_frame, 
-            text="PDF ↔ JPG Converter", 
+            text="PDF JPG Ntool", 
             font=("Arial", 16, "bold")
         )
         title_label.grid(row=0, column=0, pady=(0, 20))
@@ -475,7 +475,7 @@ class PDFJPGConverter:
             
     def run(self):
         """Start the application."""
-        self.log_message("🚀 PDF ↔ JPG Converter started")
+        self.log_message("🚀 PDF JPG Ntool started")
         self.log_message("📖 Ready to convert files...")
         
         # Handle window close event
