@@ -1,0 +1,13 @@
+# Requirements for PDF ↔ JPG Converter
+# Install all packages with: py -m pip install -r requirements.txt
+
+# Core libraries
+PyMuPDF>=1.23.0
+Pillow>=10.0.0
+
+# GUI libraries (choose one)
+PyQt5>=5.15.0    # Recommended for Windows (more stable)
+# tkinter is built-in but may have issues on some Windows installations
+
+# Build tools
+pyinstaller>=6.0.0

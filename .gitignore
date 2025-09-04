@@ -1,0 +1,186 @@
+# PDF JPG Converter - Git Ignore File
+# =================================
+# This file excludes large files and build artifacts from git repository
+# Only important source code and documentation will be tracked
+
+# Python
+# ------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+# -------------------
+venv/
+ENV/
+env/
+.venv/
+.ENV/
+.env/
+pyvenv.cfg
+
+# Python Environment Directories (created by py -m pip)
+# ----------------------------------------------------
+Lib/
+Scripts/
+Include/
+share/
+tcl/
+
+# PyInstaller
+# -----------
+# PyInstaller creates large executable files that shouldn't be in git
+*.manifest
+*.spec
+build/
+dist/
+*.exe
+*.msi
+*.dmg
+*.pkg
+
+# IDE and Editor Files
+# -------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Windows
+# -------
+*.lnk
+desktop.ini
+$RECYCLE.BIN/
+
+# Logs and Databases
+# -----------------
+*.log
+*.sqlite3
+*.db
+
+# Large Media Files
+# ----------------
+# These could be test files or outputs that users might accidentally add
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.gif
+*.svg
+*.ico
+*.webp
+
+# Temporary Files
+# --------------
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+
+# Package Files
+# ------------
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Test Output
+# ----------
+test_output/
+output/
+converted_files/
+temp/
+tmp/
+
+# Documentation Build
+# ------------------
+docs/_build/
+site/
+
+# Coverage Reports
+# ---------------
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+# ---------------
+.ipynb_checkpoints
+
+# Environment Variables
+# --------------------
+.env
+.env.local
+.env.*.local
+
+# Node.js (if any web components added later)
+# ------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System Files
+# -----------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# What WILL be included in git:
+# ============================
+# ✅ *.py files (source code)
+# ✅ *.md files (documentation)
+# ✅ *.txt files (requirements, instructions)
+# ✅ *.bat files (build scripts)
+# ✅ LICENSE file
+# ✅ README.md
+# ✅ requirements.txt
+# ✅ This .gitignore file
+
+# Note: If you need to include specific large files, use:
+# !filename.extension

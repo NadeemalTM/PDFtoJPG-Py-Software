@@ -1,0 +1,30 @@
+# Icon Creation Instructions
+
+Since we can't create an actual .ico file here, you have a few options:
+
+## Option 1: Download a Free Icon
+- Visit: https://icons8.com or https://www.flaticon.com
+- Search for "PDF" or "convert" icons
+- Download as .ico format (16x16, 32x32, 48x48 sizes)
+- Save as "app.ico" in the same folder
+
+## Option 2: Convert an Image to ICO
+1. Find any PNG/JPG image you like
+2. Use online converter: https://convertio.co/png-ico/
+3. Upload your image and convert to .ico
+4. Save as "app.ico"
+
+## Option 3: Use Default Windows Icon
+If you don't add an icon, PyInstaller will use the default Python icon.
+
+## To Use Your Icon:
+Update the build command in build_exe.bat:
+```
+pyinstaller --onefile --windowed --icon=app.ico --name="PDF-JPG-Converter" pdf_jpg_converter.py
+```
+
+## Recommended Icon Sizes:
+- 16x16 pixels
+- 32x32 pixels  
+- 48x48 pixels
+- 256x256 pixels (for high-DPI displays)
